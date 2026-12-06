@@ -1,0 +1,452 @@
+{
+  "generated_at": "2026-12-06T23:14:18+00:00",
+  "generated_at_kst": "2026-12-07T08:14:18+09:00",
+  "generated_at_unix": 1796598846,
+  "source": {
+    "price": "Bitget USDT-M Futures public API (/api/v2/mix/market)",
+    "spot_ref": "Coinbase BTC-USD",
+    "coinbase_source": "exchange-ticker"
+  },
+  "params": {
+    "surge_pct": 4.5,
+    "volume_multiple": 3.5,
+    "min_alt_volume_usd": 5000000,
+    "min_top_volume_usd": 5000000,
+    "funding_alert_rate_pct": 0.15,
+    "alt_universe_size": 40
+  },
+  "disclaimer": "팩트 데이터 전용. 매수·매도 추천이 아니며 투자 판단의 책임은 이용자에게 있습니다.",
+  "links": {
+    "telegram_channel": "",
+    "referral": "",
+    "referral_label": ""
+  },
+  "btc": {
+    "symbol": "BTCUSDT",
+    "price": 46238.5,
+    "change_24h_pct": 7.57,
+    "change_utc24h_pct": 7.346,
+    "high_24h": 47299.8,
+    "low_24h": 42522.0,
+    "quote_volume_24h_usd": 3163373256.0,
+    "funding_rate": 4e-05,
+    "funding_annualized_pct": 4.38,
+    "funding_interval_h": 8.0,
+    "open_interest_coin": 35887.6729,
+    "open_interest_usd": 1659392163.0,
+    "index_price": 46261.1646,
+    "perp_basis_pct": -0.049,
+    "coinbase_price": 46192.37,
+    "coinbase_premium_pct": -0.1487,
+    "ema50_1h": 46027.7406,
+    "ema200_1h": 52294.447,
+    "ema_gap_pct": -11.984,
+    "trend": "down",
+    "bars_used": 299,
+    "last_closed_bar": {
+      "open_time_kst": "2026-12-07T07:00:00+09:00",
+      "close_time_kst": "2026-12-07T08:00:00+09:00",
+      "change_pct": -1.552,
+      "close": 45785.1
+    },
+    "as_of_kst": "2026-12-07T08:14:06.947000+09:00",
+    "coinbase_source": "exchange-ticker"
+  },
+  "funding_extremes": [
+    {
+      "symbol": "CKBUSDT",
+      "base": "CKB",
+      "price": 0.001438,
+      "change_24h_pct": -23.875,
+      "volume_24h_usd": 24549652.0,
+      "funding_rate": -0.005624,
+      "funding_rate_pct": -0.5624,
+      "funding_annualized_pct": -615.8,
+      "funding_interval_h": 8.0,
+      "funding_side": "shorts_pay",
+      "rank": 1
+    },
+    {
+      "symbol": "WLDUSDT",
+      "base": "WLD",
+      "price": 0.2055,
+      "change_24h_pct": 7.479,
+      "volume_24h_usd": 8261295.0,
+      "funding_rate": -0.000371,
+      "funding_rate_pct": -0.0371,
+      "funding_annualized_pct": -40.6,
+      "funding_interval_h": 8.0,
+      "funding_side": "shorts_pay",
+      "rank": 2
+    },
+    {
+      "symbol": "ALGOUSDT",
+      "base": "ALGO",
+      "price": 0.12727,
+      "change_24h_pct": -0.555,
+      "volume_24h_usd": 20686180.0,
+      "funding_rate": -0.000264,
+      "funding_rate_pct": -0.0264,
+      "funding_annualized_pct": -28.9,
+      "funding_interval_h": 8.0,
+      "funding_side": "shorts_pay",
+      "rank": 3
+    },
+    {
+      "symbol": "TRUMPUSDT",
+      "base": "TRUMP",
+      "price": 0.7362,
+      "change_24h_pct": -0.675,
+      "volume_24h_usd": 8870429.0,
+      "funding_rate": -0.000195,
+      "funding_rate_pct": -0.0195,
+      "funding_annualized_pct": -42.7,
+      "funding_interval_h": 4.0,
+      "funding_side": "shorts_pay",
+      "rank": 4
+    },
+    {
+      "symbol": "PEPEUSDT",
+      "base": "PEPE",
+      "price": 4e-06,
+      "change_24h_pct": 17.474,
+      "volume_24h_usd": 47613279.0,
+      "funding_rate": -0.00019,
+      "funding_rate_pct": -0.019,
+      "funding_annualized_pct": -20.8,
+      "funding_interval_h": 8.0,
+      "funding_side": "shorts_pay",
+      "rank": 5
+    },
+    {
+      "symbol": "XLMUSDT",
+      "base": "XLM",
+      "price": 0.11901,
+      "change_24h_pct": 2.745,
+      "volume_24h_usd": 6615516.0,
+      "funding_rate": -0.000152,
+      "funding_rate_pct": -0.0152,
+      "funding_annualized_pct": -16.6,
+      "funding_interval_h": 8.0,
+      "funding_side": "shorts_pay",
+      "rank": 6
+    },
+    {
+      "symbol": "ZECUSDT",
+      "base": "ZEC",
+      "price": 823.69,
+      "change_24h_pct": -1.6,
+      "volume_24h_usd": 132940794.0,
+      "funding_rate": 0.0001,
+      "funding_rate_pct": 0.01,
+      "funding_annualized_pct": 11.0,
+      "funding_interval_h": 8.0,
+      "funding_side": "longs_pay",
+      "rank": 7
+    },
+    {
+      "symbol": "ARBUSDT",
+      "base": "ARB",
+      "price": 0.11,
+      "change_24h_pct": 9.584,
+      "volume_24h_usd": 6587695.0,
+      "funding_rate": 0.0001,
+      "funding_rate_pct": 0.01,
+      "funding_annualized_pct": 11.0,
+      "funding_interval_h": 8.0,
+      "funding_side": "longs_pay",
+      "rank": 8
+    },
+    {
+      "symbol": "HBARUSDT",
+      "base": "HBAR",
+      "price": 0.04997,
+      "change_24h_pct": -3.7,
+      "volume_24h_usd": 9844387.0,
+      "funding_rate": -9.3e-05,
+      "funding_rate_pct": -0.0093,
+      "funding_annualized_pct": -10.2,
+      "funding_interval_h": 8.0,
+      "funding_side": "shorts_pay",
+      "rank": 9
+    },
+    {
+      "symbol": "ADAUSDT",
+      "base": "ADA",
+      "price": 0.1282,
+      "change_24h_pct": 5.95,
+      "volume_24h_usd": 28442205.0,
+      "funding_rate": 8.9e-05,
+      "funding_rate_pct": 0.0089,
+      "funding_annualized_pct": 9.7,
+      "funding_interval_h": 8.0,
+      "funding_side": "longs_pay",
+      "rank": 10
+    }
+  ],
+  "funding_alerts": [
+    {
+      "symbol": "CKBUSDT",
+      "base": "CKB",
+      "price": 0.001438,
+      "change_24h_pct": -23.875,
+      "volume_24h_usd": 24549652.0,
+      "funding_rate": -0.005624,
+      "funding_rate_pct": -0.5624,
+      "funding_annualized_pct": -615.8,
+      "funding_interval_h": 8.0,
+      "funding_side": "shorts_pay",
+      "rank": 1
+    }
+  ],
+  "volatility_radar": [],
+  "top_volume": [
+    {
+      "symbol": "BTCUSDT",
+      "price": 46238.5,
+      "change_24h_pct": 7.57,
+      "volume_24h_usd": 3163373256.0,
+      "high_24h": 47299.8,
+      "low_24h": 42522.0,
+      "range_24h_pct": 11.24,
+      "funding_rate_pct": 0.004,
+      "rank": 1
+    },
+    {
+      "symbol": "ETHUSDT",
+      "price": 1436.02,
+      "change_24h_pct": 8.244,
+      "volume_24h_usd": 1121990877.0,
+      "high_24h": 1463.66,
+      "low_24h": 1314.2,
+      "range_24h_pct": 11.37,
+      "funding_rate_pct": -0.0065,
+      "rank": 2
+    },
+    {
+      "symbol": "SOLUSDT",
+      "price": 61.001,
+      "change_24h_pct": 8.44,
+      "volume_24h_usd": 197943548.0,
+      "high_24h": 62.947,
+      "low_24h": 55.88,
+      "range_24h_pct": 12.65,
+      "funding_rate_pct": -0.0076,
+      "rank": 3
+    },
+    {
+      "symbol": "ZECUSDT",
+      "price": 823.69,
+      "change_24h_pct": -1.6,
+      "volume_24h_usd": 132940794.0,
+      "high_24h": 858.63,
+      "low_24h": 790.34,
+      "range_24h_pct": 8.64,
+      "funding_rate_pct": 0.01,
+      "rank": 4
+    },
+    {
+      "symbol": "STRKUSDT",
+      "price": 0.059872,
+      "change_24h_pct": 3.492,
+      "volume_24h_usd": 111114674.0,
+      "high_24h": 0.072806,
+      "low_24h": 0.05451,
+      "range_24h_pct": 33.56,
+      "funding_rate_pct": -0.0031,
+      "rank": 5
+    },
+    {
+      "symbol": "XRPUSDT",
+      "price": 0.7693,
+      "change_24h_pct": 5.139,
+      "volume_24h_usd": 104386560.0,
+      "high_24h": 0.7856,
+      "low_24h": 0.7262,
+      "range_24h_pct": 8.18,
+      "funding_rate_pct": -0.0012,
+      "rank": 6
+    },
+    {
+      "symbol": "PEPEUSDT",
+      "price": 4e-06,
+      "change_24h_pct": 17.474,
+      "volume_24h_usd": 47613279.0,
+      "high_24h": 4e-06,
+      "low_24h": 3e-06,
+      "range_24h_pct": 22.83,
+      "funding_rate_pct": -0.019,
+      "rank": 7
+    },
+    {
+      "symbol": "POWERUSDT",
+      "price": 0.18592,
+      "change_24h_pct": 172.291,
+      "volume_24h_usd": 40255597.0,
+      "high_24h": 0.20665,
+      "low_24h": 0.0637,
+      "range_24h_pct": 224.41,
+      "funding_rate_pct": 0.0068,
+      "rank": 1
+    },
+    {
+      "symbol": "HYPEUSDT",
+      "price": 62.417,
+      "change_24h_pct": 6.133,
+      "volume_24h_usd": 32563253.0,
+      "high_24h": 63.326,
+      "low_24h": 58.267,
+      "range_24h_pct": 8.68,
+      "funding_rate_pct": -0.0036,
+      "rank": 9
+    },
+    {
+      "symbol": "ADAUSDT",
+      "price": 0.1282,
+      "change_24h_pct": 5.95,
+      "volume_24h_usd": 28442205.0,
+      "high_24h": 0.1313,
+      "low_24h": 0.1202,
+      "range_24h_pct": 9.23,
+      "funding_rate_pct": 0.0089,
+      "rank": 10
+    }
+  ],
+  "top_range": [
+    {
+      "symbol": "POWERUSDT",
+      "price": 0.18592,
+      "change_24h_pct": 172.291,
+      "volume_24h_usd": 40255597.0,
+      "high_24h": 0.20665,
+      "low_24h": 0.0637,
+      "range_24h_pct": 224.41,
+      "funding_rate_pct": 0.0068,
+      "rank": 1
+    },
+    {
+      "symbol": "CKBUSDT",
+      "price": 0.001438,
+      "change_24h_pct": -23.875,
+      "volume_24h_usd": 24549652.0,
+      "high_24h": 0.00212,
+      "low_24h": 0.00138,
+      "range_24h_pct": 53.62,
+      "funding_rate_pct": -0.5624,
+      "rank": 2
+    },
+    {
+      "symbol": "EVAAUSDT",
+      "price": 0.477,
+      "change_24h_pct": 6.568,
+      "volume_24h_usd": 25423444.0,
+      "high_24h": 0.5798,
+      "low_24h": 0.3777,
+      "range_24h_pct": 53.51,
+      "funding_rate_pct": -0.002,
+      "rank": 3
+    },
+    {
+      "symbol": "AKEUSDT",
+      "price": 0.00049,
+      "change_24h_pct": 25.647,
+      "volume_24h_usd": 5400940.0,
+      "high_24h": 0.000562,
+      "low_24h": 0.000377,
+      "range_24h_pct": 49.15,
+      "funding_rate_pct": 0.005,
+      "rank": 4
+    },
+    {
+      "symbol": "STRKUSDT",
+      "price": 0.059872,
+      "change_24h_pct": 3.492,
+      "volume_24h_usd": 111114674.0,
+      "high_24h": 0.072806,
+      "low_24h": 0.05451,
+      "range_24h_pct": 33.56,
+      "funding_rate_pct": -0.0031,
+      "rank": 5
+    },
+    {
+      "symbol": "BTWUSDT",
+      "price": 2.64479,
+      "change_24h_pct": 4.003,
+      "volume_24h_usd": 12285786.0,
+      "high_24h": 3.03594,
+      "low_24h": 2.45465,
+      "range_24h_pct": 23.68,
+      "funding_rate_pct": 0.005,
+      "rank": 6
+    },
+    {
+      "symbol": "PEPEUSDT",
+      "price": 4e-06,
+      "change_24h_pct": 17.474,
+      "volume_24h_usd": 47613279.0,
+      "high_24h": 4e-06,
+      "low_24h": 3e-06,
+      "range_24h_pct": 22.83,
+      "funding_rate_pct": -0.019,
+      "rank": 7
+    },
+    {
+      "symbol": "ALGOUSDT",
+      "price": 0.12727,
+      "change_24h_pct": -0.555,
+      "volume_24h_usd": 20686180.0,
+      "high_24h": 0.14,
+      "low_24h": 0.11602,
+      "range_24h_pct": 20.67,
+      "funding_rate_pct": -0.0264,
+      "rank": 8
+    },
+    {
+      "symbol": "APTUSDT",
+      "price": 0.3644,
+      "change_24h_pct": 14.232,
+      "volume_24h_usd": 9829937.0,
+      "high_24h": 0.3819,
+      "low_24h": 0.3175,
+      "range_24h_pct": 20.28,
+      "funding_rate_pct": -0.0034,
+      "rank": 9
+    },
+    {
+      "symbol": "ARBUSDT",
+      "price": 0.11,
+      "change_24h_pct": 9.584,
+      "volume_24h_usd": 6587695.0,
+      "high_24h": 0.11807,
+      "low_24h": 0.09893,
+      "range_24h_pct": 19.35,
+      "funding_rate_pct": 0.01,
+      "rank": 10
+    }
+  ],
+  "events": [
+    {
+      "key": "funding:CKBUSDT:8.0h:62381",
+      "type": "funding",
+      "symbol": "CKBUSDT",
+      "metrics": {
+        "funding_rate_pct": -0.5624,
+        "funding_annualized_pct": -615.8,
+        "funding_side": "shorts_pay"
+      }
+    }
+  ],
+  "stats": {
+    "symbols_total": 463,
+    "alts_tracked": 40,
+    "funding_universe": 27,
+    "candle_ok": 40,
+    "btc_candles": 299,
+    "candle_failed": [],
+    "radar_count": 0,
+    "funding_extreme_count": 10,
+    "funding_alert_count": 1,
+    "bars_used_min": 299,
+    "duration_ms": 11885
+  }
+}

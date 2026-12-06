@@ -1,0 +1,19 @@
+{
+  "alt_universe_size": 40,
+  "min_alt_volume_usd": 5000000,
+  "min_top_volume_usd": 5000000,
+  "surge_pct": 4.5,
+  "volume_multiple": 3.5,
+  "funding_alert_rate": 0.0015,
+  "candle_limit": 300,
+  "request_gap_s": 0.12,
+  "telegram": {
+    "bot_token": "",
+    "chat_id": ""
+  },
+  "links": {
+    "telegram_channel": "https://t.me/yjs_crypto_radar",
+    "referral": "",
+    "referral_label": ""
+  }
+}

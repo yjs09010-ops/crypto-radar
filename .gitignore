@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+data/*.tmp
+data/telegram_state.json.tmp

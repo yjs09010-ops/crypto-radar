@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080a0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23080a0e'%3E%E2%97%88%3C/text%3E%3C/svg%3E">
+<title>크립토 파생·수급 레이더</title>
+<meta name="description" content="Bitget USDT-M 선물과 Coinbase 현물 기반 1H 급변동·거래량 폭발, 극단 펀딩비, 24h 변동폭 팩트 대시보드">
+<style>
+  :root{
+    --bg:#080a0e; --bg2:#0c0f15; --card:#11141b; --card2:#141823;
+    --line:#1e232f; --line2:#2a3040;
+    --txt:#e9edf5; --muted:#8a93a6; --dim:#5c6577;
+    --up:#22c55e; --down:#f43f5e; --amber:#fbbf24; --accent:#6366f1; --cyan:#22d3ee;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(99,102,241,.16), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(34,211,238,.10), transparent 55%),
+      var(--bg);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Pretendard","Noto Sans KR",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    letter-spacing:-.01em;
+  }
+  .wrap{max-width:1220px;margin:0 auto;padding:28px 20px 64px}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+  /* header */
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:13px}
+  .logo{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#6366f1,#22d3ee);color:#05070b;font-size:20px;font-weight:800;
+    box-shadow:0 8px 26px rgba(99,102,241,.32)
+  }
+  h1{font-size:19px;margin:0;letter-spacing:-.02em}
+  .sub{margin:3px 0 0;font-size:12px;color:var(--muted)}
+  .status{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 0 4px rgba(34,197,94,.12)}
+  .dot.err{background:var(--down);box-shadow:0 0 0 4px rgba(244,63,94,.12)}
+  button.refresh{
+    background:var(--card2);color:var(--txt);border:1px solid var(--line2);
+    border-radius:9px;padding:7px 12px;font-size:12.5px;cursor:pointer;transition:.15s;font-family:inherit
+  }
+  button.refresh:hover{background:#1a2130;border-color:#3a4256}
+  button.refresh:active{transform:scale(.97)}
+
+  /* hero */
+  .card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius)}
+  .hero{padding:24px;margin-bottom:18px;position:relative;overflow:hidden}
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(520px 180px at 8% 0%, rgba(99,102,241,.14), transparent 70%)
+  }
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;position:relative;z-index:1}
+  .klabel{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);font-weight:600}
+  .klabel b{color:var(--muted);font-weight:600}
+  .price{font-size:44px;font-weight:750;line-height:1.05;margin:8px 0 10px;letter-spacing:-.03em}
+  .price small{font-size:15px;color:var(--muted);font-weight:500;margin-left:8px;letter-spacing:0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .pill{font-size:13px;font-weight:650;padding:5px 10px;border-radius:999px;border:1px solid transparent}
+  .pill.up{color:#4ade80;background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.25)}
+  .pill.down{color:#fb7185;background:rgba(244,63,94,.10);border-color:rgba(244,63,94,.25)}
+  .pill.flat{color:var(--muted);background:rgba(138,147,166,.08);border-color:var(--line2)}
+  .badge{font-size:12px;font-weight:650;padding:5px 11px;border-radius:8px;border:1px solid var(--line2);color:var(--muted);background:#0f131c}
+  .badge.up{color:#4ade80;border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.07)}
+  .badge.down{color:#fb7185;border-color:rgba(244,63,94,.3);background:rgba(244,63,94,.07)}
+  .badge.keep{color:#93c5fd;border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.07)}
+
+  .hero-metrics{
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;margin-top:24px;
+    background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;z-index:1
+  }
+  .metric{background:#0d1017;padding:14px 15px}
+  .metric .m-label{font-size:11.5px;color:var(--dim);margin-bottom:7px;display:flex;align-items:center;gap:5px}
+  .metric .m-value{font-size:17px;font-weight:650;letter-spacing:-.02em}
+  .metric .m-sub{font-size:11.5px;color:var(--muted);margin-top:4px}
+  .metric .m-value.up{color:#4ade80}.metric .m-value.down{color:#fb7185}
+  .metric .m-value.amber{color:var(--amber)}.metric .m-value.cyan{color:var(--cyan)}.metric .m-value.indigo{color:#a5b4fc}
+
+  /* sections */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  section.sec{padding:0;overflow:hidden;margin-bottom:18px}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .sec-title{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+  .sec-title .ico{font-size:15px;opacity:.95}
+  .sec-title .cnt{font-size:11.5px;font-weight:600;color:var(--muted);background:#171c26;border:1px solid var(--line2);border-radius:6px;padding:2px 7px}
+  .sec-desc{font-size:11.5px;color:var(--dim)}
+  .tabs{display:flex;gap:4px;background:#0d1017;border:1px solid var(--line);border-radius:8px;padding:3px}
+  .tab{background:none;border:0;color:var(--muted);font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:6px;cursor:pointer;font-family:inherit}
+  .tab.on{background:#1c2330;color:var(--txt)}
+
+  /* radar */
+  .radar-list{display:flex;flex-direction:column}
+  .radar-row{
+    display:grid;grid-template-columns:34px 1.1fr .9fr 1.5fr 1fr 1fr;gap:12px;align-items:center;
+    padding:13px 20px;border-bottom:1px solid #171b24;transition:background .15s
+  }
+  .radar-row:last-child{border-bottom:0}
+  .radar-row:hover{background:#12161f}
+  .rk{font-size:11.5px;color:var(--dim);font-weight:600}
+  .sym{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:7px}
+  .arrow{font-size:10px;padding:2px 5px;border-radius:5px;font-weight:700}
+  .arrow.up{color:#4ade80;background:rgba(34,197,94,.12)}
+  .arrow.down{color:#fb7185;background:rgba(244,63,94,.12)}
+  .big-chg{font-size:15px;font-weight:700}
+  .big-chg.up{color:#4ade80}.big-chg.down{color:#fb7185}
+  .vbar-wrap{display:flex;align-items:center;gap:9px}
+  .vbar{height:5px;border-radius:3px;background:#202634;flex:1;max-width:110px;overflow:hidden}
+  .vbar > i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#6366f1,#22d3ee)}
+  .vx{font-size:12.5px;font-weight:650;color:#c7d2fe;white-space:nowrap}
+  .cell{font-size:12px;color:var(--muted)}
+  .cell b{color:var(--txt);font-weight:600}
+  .match{font-size:11px;font-weight:650;padding:3px 8px;border-radius:6px;white-space:nowrap}
+  .match.yes{color:#4ade80;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25)}
+  .match.no{color:#94a3b8;background:rgba(148,163,184,.08);border:1px solid #2c3342}
+  .empty{padding:34px 20px;text-align:center;color:var(--dim);font-size:13px}
+  .empty b{display:block;color:var(--muted);font-size:13.5px;margin-bottom:6px;font-weight:600}
+  .empty .cond{font-size:11.5px;color:#4e5769;margin-top:8px}
+
+  /* tables */
+  table{width:100%;border-collapse:collapse}
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  th{font-size:11px;color:var(--dim);font-weight:600;text-align:right;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left;padding-left:20px}
+  th:nth-child(2),td:nth-child(2){text-align:left}
+  td{padding:10px 14px;font-size:12.5px;text-align:right;border-bottom:1px solid #151923;color:var(--muted);white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#12161f}
+  .t-sym{font-weight:650;color:var(--txt);font-size:13px}
+  .pos{color:#4ade80}.neg{color:#fb7185}
+  .mini{font-size:10.5px;color:var(--dim);display:block;margin-top:2px;font-weight:500}
+  .rank{color:var(--dim);font-size:11.5px;width:26px}
+  .tag{font-size:10.5px;padding:2px 6px;border-radius:5px;background:#1a2030;border:1px solid var(--line2);color:var(--muted)}
+
+  /* banners */
+  .banners{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+  .banner{
+    position:relative;padding:20px;border-radius:var(--radius);border:1px solid var(--line2);
+    background:linear-gradient(135deg,rgba(99,102,241,.14),rgba(34,211,238,.06));overflow:hidden;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;text-decoration:none;color:inherit
+  }
+  .banner.alt{background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(244,63,94,.05))}
+  .banner .b-t{font-size:14px;font-weight:700;margin-bottom:4px}
+  .banner .b-s{font-size:12px;color:var(--muted);line-height:1.5;max-width:340px}
+  .banner .b-cta{
+    font-size:12px;font-weight:700;padding:8px 14px;border-radius:9px;background:#1c2330;border:1px solid var(--line2);white-space:nowrap
+  }
+  .banner:hover .b-cta{background:#232c3c}
+  .b-em{font-size:22px;margin-right:10px;vertical-align:-2px}
+
+  footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);line-height:1.75}
+  footer b{color:var(--muted);font-weight:600}
+  .foot-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .errbox{padding:16px;border:1px solid rgba(244,63,94,.3);background:rgba(244,63,94,.07);border-radius:12px;color:#fb7185;font-size:13px;margin-bottom:16px;display:none}
+  .errbox code{color:#fecdd3}
+
+  @media(max-width:980px){
+    .hero-metrics{grid-template-columns:repeat(3,1fr)}
+    .grid2{grid-template-columns:1fr}
+    .banners{grid-template-columns:1fr}
+    .radar-row{grid-template-columns:28px 1fr 1fr;row-gap:6px}
+    .radar-row .vbar-wrap{grid-column:2/4}
+    .radar-row .cell.hide-m,.radar-row .match{grid-column:2/4}
+  }
+  @media(max-width:560px){
+    .price{font-size:34px}
+    .hero-metrics{grid-template-columns:repeat(2,1fr)}
+    .wrap{padding:18px 12px 48px}
+    th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">◈</div>
+      <div>
+        <h1>크립토 파생·수급 레이더</h1>
+        <p class="sub">Bitget USDT-M 선물 · Coinbase 현물 · 팩트 데이터 전용</p>
+      </div>
+    </div>
+    <div class="status">
+      <span class="dot" id="dot"></span>
+      <span id="updated">불러오는 중…</span>
+      <button class="refresh" id="refresh">새로고침</button>
+    </div>
+  </header>
+
+  <div class="errbox" id="errbox"></div>
+
+  <section class="card hero">
+    <div class="hero-top">
+      <div>
+        <div class="klabel">BTC / USDT <b>무기한 선물</b></div>
+        <div class="price num" id="btcPrice">—</div>
+        <div class="chips">
+          <span class="pill flat" id="btcChg">24h —</span>
+          <span class="badge" id="btcTrend">1H 추세 —</span>
+          <span class="badge keep" id="btcBar">직전 1H —</span>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="klabel">BTC 추세 기준</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7" class="num" id="emaLine">
+          EMA50 —<br>EMA200 —
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-metrics">
+      <div class="metric">
+        <div class="m-label">코인베이스 프리미엄</div>
+        <div class="m-value num" id="mPrem">—</div>
+        <div class="m-sub num" id="mPremSub">현물 BTC-USD</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">펀딩비 (8h)</div>
+        <div class="m-value num" id="mFund">—</div>
+        <div class="m-sub num" id="mFundSub">연환산 —</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">미결제약정 (OI)</div>
+        <div class="m-value num" id="mOi">—</div>
+        <div class="m-sub num" id="mOiSub">— BTC</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">24h 거래대금</div>
+        <div class="m-value num" id="mVol">—</div>
+        <div class="m-sub">USDT-M</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">24h 고가 / 저가</div>
+        <div class="m-value num" id="mHl" style="font-size:14px">—</div>
+        <div class="m-sub num" id="mHlRange">—</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">PERP 기초 (index 대비)</div>
+        <div class="m-value num" id="mBasis">—</div>
+        <div class="m-sub num" id="mBasisSub">index —</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1H 급변동 -->
+  <section class="card sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-title"><span class="ico">⚡</span> 1H 급변동 · 거래량 폭발 <span class="cnt" id="radarCnt">0</span></div>
+        <div class="sec-desc" id="radarCond">직전 마감 1H 봉 ±4.5% 이상 & 24h 평균 거래량 3.5배 이상</div>
+      </div>
+      <div class="sec-desc" id="radarMatch">—</div>
+    </div>
+    <div class="radar-list" id="radarList">
+      <div class="empty"><b>불러오는 중…</b></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <!-- 극단 펀딩비 -->
+    <section class="card sec">
+      <div class="sec-head">
+        <div>
+          <div class="sec-title"><span class="ico">🔥</span> 극단 펀딩비 Top 10</div>
+          <div class="sec-desc" id="fundCond">거래대금 $5M↑ 크립토 알트 · |펀딩비| 순</div>
+        </div>
+      </div>
+      <div class="tbl">
+      <table>
+        <thead><tr>
+          <th>#</th><th>심볼</th><th>펀딩 (8h)</th><th>연환산</th><th>24h</th><th>거래대금</th>
+        </tr></thead>
+        <tbody id="fundBody"><tr><td colspan="6" class="empty">불러오는 중…</td></tr></tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- 변동폭 Top10 -->
+    <section class="card sec">
+      <div class="sec-head">
+        <div>
+          <div class="sec-title"><span class="ico">📊</span> <span id="topTitle">24h 변동폭 Top 10</span></div>
+          <div class="sec-desc" id="topDesc">고가–저가 범위 기준 · 크립토 (BTC 포함)</div>
+        </div>
+        <div class="tabs">
+          <button class="tab on" data-top="range">변동폭</button>
+          <button class="tab" data-top="volume">거래대금</button>
+        </div>
+      </div>
+      <div class="tbl">
+      <table>
+        <thead><tr>
+          <th>#</th><th>심볼</th><th id="thSort">범위</th><th>24h</th><th id="thOther">거래대금</th>
+        </tr></thead>
+        <tbody id="topBody"><tr><td colspan="5" class="empty">불러오는 중…</td></tr></tbody>
+      </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- 배너 자리 -->
+  <div class="banners">
+    <a class="banner" id="bannerTg" href="#" target="_blank" rel="noopener">
+      <div>
+        <div class="b-t"><span class="b-em">✈️</span>텔레그램 무료 알림방</div>
+        <div class="b-s">1H 급변동·거래량 폭발과 극단 펀딩비가 조건에 닿는 순간, 사실 수치만 자동 발송됩니다.</div>
+      </div>
+      <span class="b-cta" id="bannerTgCta">준비 중</span>
+    </a>
+    <a class="banner alt" id="bannerRef" href="#" target="_blank" rel="noopener">
+      <div>
+        <div class="b-t"><span class="b-em">🎁</span>거래소 레퍼럴</div>
+        <div class="b-s">Bitget 가입 링크 자리입니다. config.json의 <code>links.referral</code>에 주소를 넣으면 자동 연결됩니다.</div>
+      </div>
+      <span class="b-cta" id="bannerRefCta">준비 중</span>
+    </a>
+  </div>
+
+  <footer>
+    <div class="foot-row">
+      <div><b>데이터 출처</b> · Bitget USDT-M 공개 API (tickers / 1H candles) · Coinbase BTC-USD 현물가</div>
+      <div id="genAt">—</div>
+    </div>
+    <div style="margin-top:8px">
+      <b>고지</b> · 이 화면은 조건 충족 여부와 수치를 그대로 보여주는 팩트 데이터입니다. 매수·매도 추천이 아니며,
+      투자 판단과 그 결과의 책임은 이용자에게 있습니다. 펀딩비·거래량·변동폭은 거래소 공표값 기준입니다.
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DATA_URL = "data/latest.json";
+  var state = { data:null, top:"range" };
+
+  function $(id){ return document.getElementById(id); }
+  function n(v, nd){
+    if(v===null||v===undefined||isNaN(v)) return "—";
+    var x = Number(v);
+    if(Math.abs(x)>=1000) return x.toLocaleString("ko-KR",{maximumFractionDigits:1});
+    if(Math.abs(x)>=1) return x.toLocaleString("ko-KR",{maximumFractionDigits:3});
+    return x.toFixed(nd===undefined?5:nd).replace(/0+$/,"").replace(/\.$/,"");
+  }
+  function sgn(v, nd){
+    if(v===null||v===undefined||isNaN(v)) return "—";
+    var x = Number(v);
+    return (x>0?"+":"") + x.toFixed(nd===undefined?2:nd);
+  }
+  function usd(v){
+    if(v===null||v===undefined||isNaN(v)) return "—";
+    var x = Math.abs(Number(v)), sign = Number(v)<0?"-":"";
+    if(x>=1e9) return sign+"$"+(x/1e9).toFixed(2)+"B";
+    if(x>=1e6) return sign+"$"+(x/1e6).toFixed(1)+"M";
+    if(x>=1e3) return sign+"$"+Math.round(x/1e3)+"K";
+    return sign+"$"+x.toFixed(0);
+  }
+  function cls(v){ return v>0?"up":(v<0?"down":"flat"); }
+  function kst(iso){
+    if(!iso) return "—";
+    var d = new Date(iso); if(isNaN(d)) return "—";
+    // KST 고정 표기
+    var t = new Date(d.getTime() + 9*3600*1000);
+    function p(x){ return (x<10?"0":"")+x; }
+    return (t.getUTCMonth()+1)+"-"+p(t.getUTCDate())+" "+p(t.getUTCHours())+":"+p(t.getUTCMinutes());
+  }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  var TREND = {up:"상승", down:"하락", flat:"중립"};
+
+  function renderBtc(d){
+    var b = d.btc || {};
+    $("btcPrice").innerHTML = (b.price!=null? Number(b.price).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1}) : "—") + "<small>USDT</small>";
+    var chg = Number(b.change_24h_pct||0);
+    $("btcChg").className = "pill "+cls(chg);
+    $("btcChg").textContent = "24h " + sgn(chg) + "%";
+
+    var tr = b.trend||"flat";
+    var tb = $("btcTrend");
+    tb.className = "badge " + (tr==="up"?"up":tr==="down"?"down":"");
+    tb.textContent = "1H 추세 " + (TREND[tr]||tr) + (b.ema_gap_pct!=null? " ("+sgn(b.ema_gap_pct)+"%)":"");
+
+    var lb = b.last_closed_bar||{};
+    var bb = $("btcBar");
+    if(lb.change_pct!=null){
+      bb.className = "badge " + (lb.change_pct>0?"up":lb.change_pct<0?"down":"");
+      bb.textContent = "직전 1H " + sgn(lb.change_pct) + "%";
+      bb.title = (lb.open_time_kst||"") + " ~ " + (lb.close_time_kst||"");
+    }
+    $("emaLine").innerHTML = "EMA50 " + n(b.ema50_1h,1) + "<br>EMA200 " + n(b.ema200_1h,1);
+
+    var prem = b.coinbase_premium_pct;
+    var pe = $("mPrem");
+    pe.textContent = prem==null? "—" : sgn(prem,3)+"%";
+    pe.className = "m-value num " + (prem==null?"":(prem>=0?"up":"down"));
+    $("mPremSub").textContent = b.coinbase_price? ("BTC-USD "+n(b.coinbase_price,1)) : "현물 BTC-USD";
+
+    var fr = b.funding_rate!=null? b.funding_rate*100 : null;
+    var fe = $("mFund");
+    fe.textContent = fr==null? "—" : sgn(fr,4)+"%";
+    fe.className = "m-value num " + (fr==null?"":(fr>0?"pos up":fr<0?"down":""));
+    $("mFundSub").textContent = "연환산 " + (b.funding_annualized_pct!=null? sgn(b.funding_annualized_pct,0)+"%" : "—");
+
+    $("mOi").textContent = usd(b.open_interest_usd);
+    $("mOiSub").textContent = (b.open_interest_coin!=null? n(b.open_interest_coin,0):"—") + " BTC";
+
+    $("mVol").textContent = usd(b.quote_volume_24h_usd);
+    $("mHl").textContent = n(b.high_24h,1) + " / " + n(b.low_24h,1);
+    $("mHlRange").textContent = (b.high_24h&&b.low_24h)? ("범위 "+( (b.high_24h-b.low_24h)/b.low_24h*100 ).toFixed(2)+"%") : "—";
+
+    var basis = b.perp_basis_pct;
+    var be = $("mBasis");
+    be.textContent = basis==null? "—" : sgn(basis,4)+"%";
+    be.className = "m-value num " + (basis==null?"":(basis>=0?"up":"down"));
+    $("mBasisSub").textContent = "index " + n(b.index_price,1);
+  }
+
+  function renderRadar(d){
+    var rows = d.volatility_radar||[];
+    var p = d.params||{};
+    $("radarCnt").textContent = rows.length;
+    $("radarCond").textContent = "직전 마감 1H 봉 ±"+p.surge_pct+"% 이상 & 24h 평균 거래량 "+p.volume_multiple+"배 이상";
+    var matched = rows.filter(function(r){return r.btc_trend_match;}).length;
+    $("radarMatch").textContent = rows.length? ("BTC 추세 일치 "+matched+"/"+rows.length) : "";
+
+    var el = $("radarList");
+    if(!rows.length){
+      el.innerHTML = '<div class="empty"><b>현재 조건 충족 신호 없음</b>'+
+        '직전 마감 1H 봉이 기준에 닿은 종목이 없습니다.<br>'+
+        '<span class="cond">감시: 크립토 알트 '+(d.stats&&d.stats.alts_tracked||40)+'개 · '+
+        '±'+p.surge_pct+'% & 거래량 '+p.volume_multiple+'x</span></div>';
+      return;
+    }
+    el.innerHTML = rows.map(function(r,i){
+      var up = r.direction==="up";
+      var w = Math.min(100, Math.max(6, (Number(r.volume_ratio)/8)*100));
+      return '<div class="radar-row">'+
+        '<div class="rk num">'+(i+1)+'</div>'+
+        '<div class="sym">'+esc(r.symbol)+'<span class="arrow '+(up?"up":"down")+'">'+(up?"▲":"▼")+'</span></div>'+
+        '<div class="big-chg num '+(up?"up":"down")+'">'+sgn(r.change_pct)+'%</div>'+
+        '<div class="vbar-wrap"><div class="vbar"><i style="width:'+w+'%"></i></div><span class="vx num">'+Number(r.volume_ratio).toFixed(2)+'x</span></div>'+
+        '<div class="cell hide-m">가격 <b class="num">'+n(r.price)+'</b><br>봉 '+usd(r.bar_volume_usd)+'</div>'+
+        '<div><span class="match '+(r.btc_trend_match?"yes":"no")+'">BTC 추세 '+(r.btc_trend_match?"일치":"불일치")+'</span>'+
+        '<div class="mini num" style="text-align:right">'+(r.volume_24h_usd? "24h "+usd(r.volume_24h_usd):"")+'</div></div>'+
+      '</div>';
+    }).join("");
+  }
+
+  function renderFunding(d){
+    var rows = d.funding_extremes||[];
+    var p = d.params||{};
+    $("fundCond").textContent = "거래대금 "+usd(p.min_alt_volume_usd)+"↑ 크립토 알트 · |펀딩비| 순";
+    var tb = $("fundBody");
+    if(!rows.length){ tb.innerHTML='<tr><td colspan="6" class="empty">데이터 없음</td></tr>'; return; }
+    tb.innerHTML = rows.map(function(r){
+      var side = r.funding_side==="longs_pay" ? "롱 지급" : r.funding_side==="shorts_pay" ? "숏 지급" : "중립";
+      var c = r.funding_rate_pct>0?"pos":(r.funding_rate_pct<0?"neg":"");
+      return '<tr>'+
+        '<td class="rank num">'+r.rank+'</td>'+
+        '<td><span class="t-sym">'+esc(r.symbol)+'</span><span class="mini">'+side+'</span></td>'+
+        '<td class="num '+c+'" style="font-weight:650">'+sgn(r.funding_rate_pct,4)+'%</td>'+
+        '<td class="num '+c+'">'+sgn(r.funding_annualized_pct,0)+'%</td>'+
+        '<td class="num '+(r.change_24h_pct>0?"pos":r.change_24h_pct<0?"neg":"")+'">'+sgn(r.change_24h_pct)+'%</td>'+
+        '<td class="num">'+usd(r.volume_24h_usd)+'</td>'+
+      '</tr>';
+    }).join("");
+  }
+
+  function renderTop(d){
+    var rows = (state.top==="range"? d.top_range : d.top_volume)||[];
+    var tb = $("topBody");
+    $("topTitle").textContent = state.top==="range"? "24h 변동폭 Top 10" : "24h 거래대금 Top 10";
+    $("topDesc").textContent = state.top==="range"
+      ? "고가–저가 범위 · 24h 거래대금 "+usd((d.params||{}).min_top_volume_usd)+ "↑"
+      : "USDT-M 24h 거래대금 · "+usd((d.params||{}).min_top_volume_usd)+"↑ (BTC 포함)";
+    $("thSort").textContent = state.top==="range"? "범위" : "거래대금";
+    $("thOther").textContent = state.top==="range"? "거래대금" : "범위";
+    if(!rows.length){ tb.innerHTML='<tr><td colspan="5" class="empty">데이터 없음</td></tr>'; return; }
+    tb.innerHTML = rows.map(function(r){
+      var rangeCell = '<span class="num" style="color:#a5b4fc;font-weight:650">'+(r.range_24h_pct==null?"—":r.range_24h_pct.toFixed(2)+'%')+'</span>';
+      var volCell = '<span class="num" style="color:#a5b4fc;font-weight:650">'+usd(r.volume_24h_usd)+'</span>';
+      var third = state.top==="range"? rangeCell : volCell;
+      var fifth = state.top==="range"? volCell : rangeCell;
+      return '<tr>'+
+        '<td class="rank num">'+r.rank+'</td>'+
+        '<td><span class="t-sym">'+esc(r.symbol)+'</span><span class="mini num">'+n(r.price)+'</span></td>'+
+        '<td>'+third+'</td>'+
+        '<td class="num '+(r.change_24h_pct>0?"pos":r.change_24h_pct<0?"neg":"")+'">'+sgn(r.change_24h_pct)+'%</td>'+
+        '<td>'+fifth+'</td>'+
+      '</tr>';
+    }).join("");
+  }
+
+  function renderLinks(d){
+    var L = d.links||{};
+    var tg = $("bannerTg");
+    if(L.telegram_channel){
+      tg.href = L.telegram_channel;
+      $("bannerTgCta").textContent = "채널 열기 →";
+    } else {
+      tg.href = "#"; tg.style.cursor="default";
+      $("bannerTgCta").textContent = "링크 미설정";
+    }
+    var rf = $("bannerRef");
+    if(L.referral){
+      rf.href = L.referral;
+      $("bannerRefCta").textContent = (L.referral_label||"가입하기") + " →";
+    } else {
+      rf.href = "#"; rf.style.cursor="default";
+      $("bannerRefCta").textContent = "링크 미설정";
+    }
+  }
+
+  function render(d){
+    state.data = d;
+    renderBtc(d); renderRadar(d); renderFunding(d); renderTop(d); renderLinks(d);
+    var g = kst(d.generated_at_kst||d.generated_at);
+    $("updated").textContent = "업데이트 "+g+" KST";
+    $("genAt").textContent = "생성 "+g+" KST · 스캔 "+(d.stats&&d.stats.duration_ms? (d.stats.duration_ms/1000).toFixed(1)+"s":"—");
+    $("dot").className = "dot";
+  }
+
+  function load(){
+    $("dot").className = "dot err";
+    fetch(DATA_URL + "?t=" + Date.now(), {cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .then(function(d){ $("errbox").style.display="none"; render(d); })
+      .catch(function(e){
+        $("dot").className = "dot err";
+        $("updated").textContent = "데이터 로드 실패";
+        var box = $("errbox");
+        box.style.display = "block";
+        box.innerHTML = "<b>data/latest.json 을 불러오지 못했습니다.</b> ("+esc(e.message)+")<br>"+
+          "· 로컬에서 열었다면 <code>python3 -m http.server</code> 로 폴더를 서빙하세요. (file:// 은 fetch 차단)<br>"+
+          "· <code>python3 scanner.py</code> 를 실행해 데이터를 생성했는지 확인하세요.";
+      });
+  }
+
+  document.querySelectorAll(".tab").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".tab").forEach(function(b){ b.classList.remove("on"); });
+      btn.classList.add("on");
+      state.top = btn.getAttribute("data-top");
+      if(state.data) renderTop(state.data);
+    });
+  });
+  $("refresh").addEventListener("click", load);
+  load();
+  setInterval(load, 60000);
+})();
+</script>
+</body>
+</html>
