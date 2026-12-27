@@ -1,165 +1,165 @@
 {
-  "generated_at": "2026-12-27T00:28:58+00:00",
+  "generated_at": "2026-12-27T06:57:19+00:00",
   "watchlist": [
     {
       "symbol": "ETHUSDT",
-      "volume_24h_usd": 747358689.0
+      "volume_24h_usd": 560713926.0
     },
     {
       "symbol": "ZECUSDT",
-      "volume_24h_usd": 74511218.0
+      "volume_24h_usd": 59365099.0
     },
     {
       "symbol": "SOLUSDT",
-      "volume_24h_usd": 56424217.0
-    },
-    {
-      "symbol": "XRPUSDT",
-      "volume_24h_usd": 38214790.0
-    },
-    {
-      "symbol": "MOVEUSDT",
-      "volume_24h_usd": 37596064.0
+      "volume_24h_usd": 45922524.0
     },
     {
       "symbol": "SKYAIUSDT",
-      "volume_24h_usd": 30957462.0
+      "volume_24h_usd": 33786583.0
+    },
+    {
+      "symbol": "XRPUSDT",
+      "volume_24h_usd": 31845179.0
+    },
+    {
+      "symbol": "BIGTIMEUSDT",
+      "volume_24h_usd": 28804748.0
+    },
+    {
+      "symbol": "MOVEUSDT",
+      "volume_24h_usd": 28112231.0
+    },
+    {
+      "symbol": "MAGMAUSDT",
+      "volume_24h_usd": 15668013.0
     },
     {
       "symbol": "TAOUSDT",
-      "volume_24h_usd": 15957817.0
+      "volume_24h_usd": 15597721.0
     },
     {
       "symbol": "HYPEUSDT",
-      "volume_24h_usd": 15915616.0
+      "volume_24h_usd": 15078207.0
     },
     {
       "symbol": "HOMEUSDT",
-      "volume_24h_usd": 15464655.0
-    },
-    {
-      "symbol": "NEARUSDT",
-      "volume_24h_usd": 14566477.0
+      "volume_24h_usd": 14392284.0
     },
     {
       "symbol": "INITUSDT",
-      "volume_24h_usd": 13935728.0
+      "volume_24h_usd": 13814917.0
     },
     {
-      "symbol": "CATIUSDT",
-      "volume_24h_usd": 13501417.0
-    },
-    {
-      "symbol": "MEUSDT",
-      "volume_24h_usd": 10945851.0
+      "symbol": "NEARUSDT",
+      "volume_24h_usd": 12969535.0
     },
     {
       "symbol": "BTWUSDT",
-      "volume_24h_usd": 10003507.0
-    },
-    {
-      "symbol": "DOGEUSDT",
-      "volume_24h_usd": 9467969.0
-    },
-    {
-      "symbol": "PEPEUSDT",
-      "volume_24h_usd": 8352720.0
-    },
-    {
-      "symbol": "ATUSDT",
-      "volume_24h_usd": 8172827.0
-    },
-    {
-      "symbol": "SUIUSDT",
-      "volume_24h_usd": 8170441.0
-    },
-    {
-      "symbol": "ENAUSDT",
-      "volume_24h_usd": 7827522.0
-    },
-    {
-      "symbol": "WLDUSDT",
-      "volume_24h_usd": 7270541.0
-    },
-    {
-      "symbol": "GWEIUSDT",
-      "volume_24h_usd": 6700397.0
+      "volume_24h_usd": 11217819.0
     },
     {
       "symbol": "IDUSDT",
-      "volume_24h_usd": 6618692.0
+      "volume_24h_usd": 9702470.0
     },
     {
-      "symbol": "ONDOUSDT",
-      "volume_24h_usd": 6242696.0
+      "symbol": "MEUSDT",
+      "volume_24h_usd": 9368795.0
+    },
+    {
+      "symbol": "PEPEUSDT",
+      "volume_24h_usd": 8356242.0
+    },
+    {
+      "symbol": "SUIUSDT",
+      "volume_24h_usd": 7955912.0
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "volume_24h_usd": 7170029.0
+    },
+    {
+      "symbol": "CATIUSDT",
+      "volume_24h_usd": 7076367.0
     },
     {
       "symbol": "STRKUSDT",
-      "volume_24h_usd": 5355709.0
+      "volume_24h_usd": 6490815.0
+    },
+    {
+      "symbol": "WLDUSDT",
+      "volume_24h_usd": 5761694.0
+    },
+    {
+      "symbol": "ENAUSDT",
+      "volume_24h_usd": 5673362.0
+    },
+    {
+      "symbol": "GWEIUSDT",
+      "volume_24h_usd": 5592791.0
     },
     {
       "symbol": "ICNTUSDT",
-      "volume_24h_usd": 5224934.0
+      "volume_24h_usd": 5279310.0
     },
     {
-      "symbol": "IDOLUSDT",
-      "volume_24h_usd": 4877031.0
+      "symbol": "ONDOUSDT",
+      "volume_24h_usd": 4695021.0
     },
     {
-      "symbol": "ADAUSDT",
-      "volume_24h_usd": 3961784.0
-    },
-    {
-      "symbol": "BNBUSDT",
-      "volume_24h_usd": 3805953.0
+      "symbol": "SAHARAUSDT",
+      "volume_24h_usd": 4540511.0
     },
     {
       "symbol": "PIEVERSEUSDT",
-      "volume_24h_usd": 3720187.0
+      "volume_24h_usd": 4333491.0
     },
     {
-      "symbol": "FOGOUSDT",
-      "volume_24h_usd": 3602973.0
+      "symbol": "ATUSDT",
+      "volume_24h_usd": 4252352.0
     },
     {
-      "symbol": "OUSDT",
-      "volume_24h_usd": 3555347.0
-    },
-    {
-      "symbol": "WETUSDT",
-      "volume_24h_usd": 3526442.0
+      "symbol": "IDOLUSDT",
+      "volume_24h_usd": 4167896.0
     },
     {
       "symbol": "DYMUSDT",
-      "volume_24h_usd": 3417530.0
+      "volume_24h_usd": 3883598.0
     },
     {
       "symbol": "RIVERUSDT",
-      "volume_24h_usd": 3377701.0
-    },
-    {
-      "symbol": "RECALLUSDT",
-      "volume_24h_usd": 3323749.0
-    },
-    {
-      "symbol": "ARBUSDT",
-      "volume_24h_usd": 3045456.0
-    },
-    {
-      "symbol": "PUMPUSDT",
-      "volume_24h_usd": 2836608.0
+      "volume_24h_usd": 3462878.0
     },
     {
       "symbol": "POWERUSDT",
-      "volume_24h_usd": 2600086.0
+      "volume_24h_usd": 3267440.0
     },
     {
-      "symbol": "ALGOUSDT",
-      "volume_24h_usd": 2585729.0
+      "symbol": "ADAUSDT",
+      "volume_24h_usd": 3150618.0
     },
     {
-      "symbol": "LINKUSDT",
-      "volume_24h_usd": 2570709.0
+      "symbol": "OUSDT",
+      "volume_24h_usd": 3119304.0
+    },
+    {
+      "symbol": "BNBUSDT",
+      "volume_24h_usd": 2927599.0
+    },
+    {
+      "symbol": "DIAUSDT",
+      "volume_24h_usd": 2853853.0
+    },
+    {
+      "symbol": "UNIUSDT",
+      "volume_24h_usd": 2788148.0
+    },
+    {
+      "symbol": "RECALLUSDT",
+      "volume_24h_usd": 2778179.0
+    },
+    {
+      "symbol": "FOGOUSDT",
+      "volume_24h_usd": 2735140.0
     }
   ],
   "alts_available": 459
